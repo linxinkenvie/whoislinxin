@@ -1,9 +1,11 @@
 ---
+import ProcessTable from './ProcessTable.astro';
 interface Props { about?: boolean }
 const { about = false } = Astro.props;
 const path = about ? '~/about' : '~';
 ---
 
+<template id="process-table"><div class="history-output"><ProcessTable /></div></template>
 <div id="terminal-history" aria-live="polite"></div>
 
 {!about && (
@@ -49,6 +51,7 @@ const path = about ? '~/about' : '~';
 			'pwd',
 			'whoami',
 			'whois linxin',
+			'ps',
 			'progress',
 			'cd ..',
 			'cd blog',
@@ -121,60 +124,7 @@ const path = about ? '~/about' : '~';
 			historyOutput.append(nav);
 		};
 
-		const appendProgress = () => {
-			const output = document.createElement('div');
-			output.className = 'history-output progress-output';
-
-			const createMeasuredRow = (
-				name: string,
-				value: string,
-				valueNow: number,
-				fillClass: string,
-			) => {
-				const row = document.createElement('div');
-				row.className = 'progress-row';
-
-				const label = createSpan('progress-name', name);
-				const track = document.createElement('div');
-				track.className = 'progress-track';
-				track.setAttribute('role', 'progressbar');
-				track.setAttribute('aria-label', name.toLowerCase());
-				track.setAttribute('aria-valuemin', '0');
-				track.setAttribute('aria-valuemax', '100');
-				track.setAttribute('aria-valuenow', String(valueNow));
-
-				const fill = document.createElement('div');
-				fill.className = `progress-fill ${fillClass}`;
-				track.append(fill);
-				row.append(label, track, createSpan('progress-value', value));
-				return row;
-			};
-
-			output.append(
-				createMeasuredRow('NEW ERAS', '18%', 18, 'progress-18'),
-				createMeasuredRow('ART', '1%', 1, 'progress-1'),
-				createMeasuredRow('MUSIC', '0%', 0, 'progress-0'),
-			);
-
-			const lifeRow = document.createElement('div');
-			lifeRow.className = 'progress-row';
-			const lifeTrack = document.createElement('div');
-			lifeTrack.className = 'progress-track infinite-track';
-			lifeTrack.setAttribute('role', 'progressbar');
-			lifeTrack.setAttribute('aria-label', 'life experience');
-			lifeTrack.setAttribute('aria-valuetext', 'No end');
-
-			const infiniteBar = document.createElement('div');
-			infiniteBar.className = 'infinite-bar';
-			lifeTrack.append(infiniteBar);
-			lifeRow.append(
-				createSpan('progress-name', 'LIFE EXPERIENCE'),
-				lifeTrack,
-				createSpan('progress-value no-end', 'NO END'),
-			);
-			output.append(lifeRow);
-			historyOutput.append(output);
-		};
+		const processTable = document.querySelector<HTMLTemplateElement>('#process-table')!;
 
 		const navigateTo = (path: string) => {
 			appendLines([`→ ${path}`], 'success');
@@ -227,7 +177,7 @@ const path = about ? '~/about' : '~';
 						'  whoami          print current user',
 						'  pwd             print working directory',
 						'  ls              list destinations',
-						'  progress        show current progress',
+						'  ps              list processes (alias: progress)',
 						'',
 						'  cd ..           return home',
 						'  cd blog         open the blog',
@@ -258,8 +208,9 @@ const path = about ? '~/about' : '~';
 					]);
 					break;
 
+				case 'ps':
 				case 'progress':
-					appendProgress();
+					historyOutput.append(processTable.content.cloneNode(true));
 					break;
 
 				case 'ls':
@@ -450,72 +401,6 @@ const path = about ? '~/about' : '~';
 		margin-right: 0.65rem;
 	}
 
-	:global(.progress-output) {
-		display: grid;
-		gap: 10px;
-		max-width: 720px;
-	}
-
-	:global(.progress-row) {
-		display: grid;
-		grid-template-columns: 190px minmax(180px, 1fr) 70px;
-		align-items: center;
-		gap: 16px;
-	}
-
-	:global(.progress-name) {
-		color: #8b949e;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-	}
-
-	:global(.progress-track) {
-		position: relative;
-		height: 10px;
-		overflow: hidden;
-		border: 1px solid #30363d;
-		background: #0d1117;
-	}
-
-	:global(.progress-fill) {
-		height: 100%;
-		background: #7ee787;
-		box-shadow: 0 0 8px rgb(126 231 135 / 0.2);
-	}
-
-	:global(.progress-18) {
-		width: 18%;
-	}
-
-	:global(.progress-1) {
-		width: 1%;
-	}
-
-	:global(.progress-0) {
-		width: 0;
-	}
-
-	:global(.progress-value) {
-		color: #79c0ff;
-		text-align: right;
-		white-space: nowrap;
-	}
-
-	:global(.no-end) {
-		color: #d2a8ff;
-	}
-
-	:global(.infinite-bar) {
-		position: absolute;
-		top: 0;
-		left: -28%;
-		width: 28%;
-		height: 100%;
-		background: linear-gradient(90deg, transparent, #7ee787, transparent);
-		animation: endless-progress 2.2s linear infinite;
-	}
-
-
 	.hint {
 		margin: 8px 0 18px;
 		color: #68707c;
@@ -647,38 +532,9 @@ const path = about ? '~/about' : '~';
 		}
 	}
 
-	@keyframes endless-progress {
-		to {
-			left: 100%;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		:global(.infinite-bar) {
-			left: 36%;
-			animation: none;
-		}
-	}
 	@media (max-width: 640px) {
 		:global(#terminal-history .history-output) {
 			padding-left: 12px;
-		}
-
-		:global(.progress-row) {
-			grid-template-columns: 1fr 64px;
-			gap: 7px 12px;
-		}
-
-		:global(.progress-name) {
-			grid-column: 1 / -1;
-		}
-
-		:global(.progress-track) {
-			grid-column: 1;
-		}
-
-		:global(.progress-value) {
-			grid-column: 2;
 		}
 
 		:global(#terminal-history .history-directory-list) {

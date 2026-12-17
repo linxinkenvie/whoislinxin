@@ -1,4 +1,5 @@
 ---
+import ProcessTable from '../components/ProcessTable.astro';
 import Terminal from '../components/Terminal.astro';
 import BaseHead from '../components/BaseHead.astro';
 import TerminalHeader from '../components/TerminalHeader.astro';
@@ -59,68 +60,10 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 					<div class="command">
 						<span class="user">linxin@whoislinxin</span><span class="separator">:</span><span class="path">~</span><span class="prompt">$</span>
-						<span>progress</span>
+						<span>ps</span>
 					</div>
 
-					<div class="output progress-output">
-						<div class="progress-row">
-							<span class="progress-name">NEW ERAS</span>
-							<div
-								class="progress-track"
-								role="progressbar"
-								aria-label="New eras"
-								aria-valuemin="0"
-								aria-valuemax="100"
-								aria-valuenow="18"
-							>
-								<div class="progress-fill progress-18"></div>
-							</div>
-							<span class="progress-value">18%</span>
-						</div>
-
-						<div class="progress-row">
-							<span class="progress-name">ART</span>
-							<div
-								class="progress-track"
-								role="progressbar"
-								aria-label="Art"
-								aria-valuemin="0"
-								aria-valuemax="100"
-								aria-valuenow="1"
-							>
-								<div class="progress-fill progress-1"></div>
-							</div>
-							<span class="progress-value">1%</span>
-						</div>
-
-						<div class="progress-row">
-							<span class="progress-name">MUSIC</span>
-							<div
-								class="progress-track"
-								role="progressbar"
-								aria-label="Music"
-								aria-valuemin="0"
-								aria-valuemax="100"
-								aria-valuenow="0"
-							>
-								<div class="progress-fill progress-0"></div>
-							</div>
-							<span class="progress-value">0%</span>
-						</div>
-
-						<div class="progress-row">
-							<span class="progress-name">LIFE EXPERIENCE</span>
-							<div
-								class="progress-track infinite-track"
-								role="progressbar"
-								aria-label="Life experience"
-								aria-valuetext="No end"
-							>
-								<div class="infinite-bar"></div>
-							</div>
-							<span class="progress-value no-end">NO END</span>
-						</div>
-					</div>
+					<div class="output"><ProcessTable /></div>
 
 					<div class="command">
 						<span class="user">linxin@whoislinxin</span><span class="separator">:</span><span class="path">~</span><span class="prompt">$</span>

@@ -4,13 +4,13 @@ Linxin 的个人网站，用来展示正在做的项目、记录开发过程，�
 
 **网站：[whoislinxin.com](https://whoislinxin.com)** · [Blog](https://whoislinxin.com/blog/) · [About](https://whoislinxin.com/about/) · [GitHub](https://github.com/linxinkenvie)
 
-首页以 `linxin@whoislinxin:~$` 为入口：输入命令认识 Linxin，查看创作进度，或进入博客。网站使用 Astro 构建为静态文件，终端交互在浏览器中运行，不连接真实 Shell。
+首页以 `linxin@whoislinxin:~$` 为入口：输入命令认识 Linxin，查看进程表，或进入博客。网站使用 Astro 构建为静态文件，终端交互在浏览器中运行，不连接真实 Shell。
 
 ## 主要功能
 
 - **终端式首页**：命令提示符、个人信息输出、可点击的目录导航，以及响应式布局。
 - **交互命令**：支持 Tab 补全、↑ / ↓ 命令历史和 Ctrl+L 清屏。
-- **创作进度条**：展示 NEW ERAS、ART、MUSIC，以及以 `NO END` 表示的 LIFE EXPERIENCE。进度由源码手动维护，不是自动统计。
+- **进程表**：用模拟进程展示 Curiosity、Turn Back Time、Writing 和 Living。
 - **站点导航**：首页提供 `blog/`、`about/`、`github/` 入口；共享顶栏提供 Blog、GitHub、About 和 X 链接。
 - **博客与双语阅读**：使用 Markdown / MDX 内容集合；提供中英文列表、配对文章的语言切换和浏览器语言选择。专题文章支持明暗主题切换。
 - **订阅与元信息**：提供 [RSS](https://whoislinxin.com/rss.xml)、自动生成的 sitemap、canonical URL 和 Open Graph 元信息；字体资源本地托管。
@@ -25,7 +25,7 @@ Linxin 的个人网站，用来展示正在做的项目、记录开发过程，�
 | `whois linxin` | 显示个人信息 |
 | `whoami` / `pwd` | 显示模拟用户或工作目录 |
 | `ls` | 列出可点击的导航入口 |
-| `progress` | 显示创作进度 |
+| `ps`、`progress` | 显示进程表 |
 | `cd blog` / `blog` | 打开博客 |
 | `cd about` / `about` | 打开 About 页面 |
 | `cd github` / `github` / `open github` | 打开 GitHub 个人主页 |
@@ -90,7 +90,7 @@ npm run dev -- --background
 | `src/content/blog/` | Markdown / MDX 文章及其本地图片 |
 | `src/content.config.ts` | 博客集合的加载规则与 frontmatter schema |
 | `src/layouts/` | 博客列表和文章布局 |
-| `src/pages/index.astro` | 终端首页、命令逻辑与进度条 |
+| `src/pages/index.astro` | 终端首页 |
 | `src/pages/about.astro` | About 页面 |
 | `src/pages/blog/index.astro` | 中文博客列表 |
 | `src/pages/blog/en/index.astro` | 英文博客列表 |
@@ -106,7 +106,7 @@ npm run dev -- --background
 
 ## 内容维护
 
-站点标题与描述在 [src/consts.ts](./src/consts.ts) 中维护。首页信息、进度条和命令位于 [src/pages/index.astro](./src/pages/index.astro)：更新进度时，需要同步初始 HTML、`progress` 命令输出、ARIA 数值及对应 CSS 宽度。
+站点标题与描述在 [src/consts.ts](./src/consts.ts) 中维护。首页信息位于 `src/pages/index.astro`，命令逻辑位于 `src/components/Terminal.astro`。首页与命令输出共用 `src/components/ProcessTable.astro` 中的进程表。
 
 博客内容放在 `src/content/blog/`，frontmatter 必填字段为 `title`、`description` 和 `pubDate`；其他字段以 [内容 schema](./src/content.config.ts) 为准。
 
@@ -137,7 +137,7 @@ Cloudflare Pages 在 `main` 更新后自动执行构建。构建命令为 `npm r
 - **根路径部署**：当前配置未设置 `base`，源码也使用 `/blog/`、`/about/`、`/scripts/...` 等根路径。应部署在域名根目录；迁移到 `/<repository>/` 子路径时，需要检查 `base` 与这些硬编码链接。
 - **托管配置**：Cloudflare Pages 的项目连接、分支规则和构建设置保存在 Cloudflare 控制台，不在仓库内；仓库因此不需要 GitHub Actions 部署工作流或 `public/CNAME`。迁移托管平台时需要重新配置正式分支、构建命令、发布目录、自定义域名、DNS、HTTPS 和 `www` 跳转。
 - **安全响应头**：`public/_headers` 只有在托管平台支持其格式时才生效；其他平台需配置等效规则。当前 CSP 限制脚本和样式来源为本站，构建配置保留了 `inlineStylesheets: 'never'`，Markdown 代码高亮也已关闭；调整资源加载方式时应一起检查 CSP。
-- **发布检查**：先构建并预览，检查首页命令、进度条、导航、双语文章和专题文章主题切换；上线后检查直接访问文章 URL、404、`/rss.xml`、`/sitemap-index.xml` 以及响应头是否符合预期。
+- **发布检查**：先构建并预览，检查首页命令、进程表、导航、双语文章和专题文章主题切换；上线后检查直接访问文章 URL、404、`/rss.xml`、`/sitemap-index.xml` 以及响应头是否符合预期。
 
 ## Credit
 

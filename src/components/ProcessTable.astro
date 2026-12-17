@@ -1,0 +1,41 @@
+---
+const processes = [
+	['001', 'Curiosity', 'RUNNING'],
+	['002', 'Turn Back Time', 'RUNNING'],
+	['003', 'Writing', 'IDLE'],
+	['004', 'Living', 'RUNNING'],
+];
+---
+
+<table aria-label="Linxin’s processes">
+	<thead>
+		<tr><th scope="col">PID</th><th scope="col">PROCESS</th><th scope="col">STATUS</th></tr>
+	</thead>
+	<tbody>
+		{processes.map(([pid, name, status]) => (
+			<tr>
+				<td>{pid}</td>
+				<td>{name}</td>
+				<td class:list={{ idle: status === 'IDLE' }}>{status}</td>
+			</tr>
+		))}
+	</tbody>
+</table>
+
+<style>
+	table {
+		width: min(100%, 46ch);
+		border-collapse: collapse;
+		text-align: left;
+		white-space: nowrap;
+		line-height: 1.9;
+	}
+	th, td { padding: 0; }
+	th { color: var(--muted, #9aa6b2); letter-spacing: 0.06em; }
+	td:first-child { color: var(--link, #79c0ff); }
+	td:last-child { color: var(--green, #7ee787); }
+	td.idle { color: var(--muted, #9aa6b2); }
+	@media (max-width: 440px) {
+		table { font-size: clamp(13px, 4vw, 16px); }
+	}
+</style>
