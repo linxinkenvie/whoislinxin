@@ -1,4 +1,5 @@
 ---
+import Terminal from '../components/Terminal.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 
@@ -67,7 +68,7 @@ const description = en
 					</>
 				)}
 			</section>
-			<footer aria-hidden="true">~/about <b>$</b> ▍</footer>
+			<footer class="terminal"><Terminal about /></footer>
 		</main>
 	</body>
 </html>
