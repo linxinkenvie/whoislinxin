@@ -1,0 +1,200 @@
+.terminal table {
+	width: min(100%, 46ch);
+	border-collapse: collapse;
+	text-align: left;
+	white-space: nowrap;
+	line-height: 1.9;
+}
+.terminal th, .terminal td { padding: 0; }
+.terminal th { color: var(--muted, #9aa6b2); letter-spacing: 0.06em; }
+.terminal td:first-child { color: var(--link, #79c0ff); }
+.terminal td:last-child { color: var(--green, #7ee787); }
+.terminal td.idle { color: var(--muted, #9aa6b2); }
+@media (max-width: 440px) {
+	.terminal table { font-size: clamp(13px, 4vw, 16px); }
+}
+
+.terminal .command {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	margin: 0 0 22px;
+}
+
+.terminal .user {
+	color: #7ee787;
+	font-weight: 700;
+}
+
+.terminal .separator {
+	color: #8b949e;
+}
+
+.terminal .path {
+	color: #79c0ff;
+	font-weight: 700;
+}
+
+.terminal .prompt {
+	color: #d2a8ff;
+	margin-right: 0.65rem;
+}
+
+.terminal .hint {
+	margin: 8px 0 18px;
+	color: #68707c;
+	font-size: 0.78em;
+}
+
+.terminal .hint strong {
+	color: #8b949e;
+}
+
+.terminal .hint span {
+	margin-left: 0.8em;
+}
+
+.terminal .current-line {
+	margin-bottom: 0;
+	flex-wrap: nowrap;
+	cursor: text;
+}
+
+.terminal .input-shell {
+	position: relative;
+	min-width: 5rem;
+	flex: 1;
+	display: flex;
+	align-items: center;
+}
+
+.terminal .terminal-input {
+	width: 100%;
+	min-width: 0;
+	height: 1.75em;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: #d7dde5;
+	font: inherit;
+	line-height: inherit;
+	caret-color: #d7dde5;
+}
+
+.terminal .terminal-input:placeholder-shown {
+	caret-color: transparent;
+}
+
+.terminal .terminal-input:not(:placeholder-shown) + .cursor {
+	display: none;
+}
+
+.terminal .cursor {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	width: 0.65em;
+	height: 1.15em;
+	display: inline-block;
+	transform: translateY(-50%);
+	background: #d7dde5;
+	animation: blink 1s steps(1) infinite;
+}
+
+#terminal-history .history-command {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	margin: 0 0 8px;
+}
+
+#terminal-history .history-user {
+	color: #7ee787;
+	font-weight: 700;
+}
+
+#terminal-history .history-separator {
+	color: #8b949e;
+}
+
+#terminal-history .history-path {
+	color: #79c0ff;
+	font-weight: 700;
+}
+
+#terminal-history .history-prompt {
+	margin-right: 0.65rem;
+	color: #d2a8ff;
+}
+
+#terminal-history .history-output {
+	margin: 0 0 30px;
+	padding-left: 24px;
+	white-space: pre-wrap;
+}
+
+#terminal-history .history-directory-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 32px;
+}
+
+#terminal-history .history-directory-list a {
+	color: #79c0ff;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+#terminal-history .history-directory-list a:hover {
+	color: #a5d6ff;
+	text-decoration: underline;
+}
+
+#terminal-history .history-success {
+	color: #7ee787;
+}
+
+#terminal-history .history-muted {
+	color: #8b949e;
+}
+
+#terminal-history .history-error {
+	color: #ff7b72;
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+@media (max-width: 640px) {
+	#terminal-history .history-output {
+		padding-left: 12px;
+	}
+
+	#terminal-history .history-directory-list {
+		gap: 20px;
+	}
+
+	.terminal .hint span {
+		display: block;
+		margin-left: 0;
+	}
+}
+
+footer.terminal .path { color: var(--muted); }
+footer.terminal .prompt { color: var(--green); margin-left: 1ch; }
+footer.terminal .terminal-input { color: var(--ink); caret-color: var(--ink); }
+footer.terminal .terminal-input:placeholder-shown { caret-color: transparent; }
+footer.terminal .cursor { background: var(--muted); }
+footer.terminal #terminal-history { color: var(--ink); overflow-wrap: anywhere; }
+html[data-article-theme="light"] #terminal-history .history-user,
+html[data-article-theme="light"] #terminal-history .history-success { color: var(--green); }
+html[data-article-theme="light"] #terminal-history a,
+html[data-article-theme="light"] #terminal-history .history-path { color: var(--link); }
+html[data-article-theme="light"] #terminal-history .history-prompt,
+html[data-article-theme="light"] #terminal-history .history-muted { color: var(--muted); }
