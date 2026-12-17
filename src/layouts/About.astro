@@ -1,0 +1,119 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+	lang: 'en' | 'zh';
+}
+
+const { lang } = Astro.props;
+const en = lang === 'en';
+const email = 'linxinkenvie@gmail.com';
+const role = en ? 'Independent Researcher' : '独立研究者';
+const description = en
+	? 'Xinyu Li (Linxin), independent researcher studying continual learning, memory and the dynamics of neural networks.'
+	: '我是 Xinyu Li，网名 Linxin。独立研究者，关注持续学习、记忆和神经网络的学习动力学。';
+---
+
+<!doctype html>
+<html lang={en ? 'en' : 'zh-CN'}>
+	<head>
+		<BaseHead title={en ? 'Linxin (Xinyu Li) — Independent Researcher' : 'Linxin (Xinyu Li) — 独立研究者'} {description} />
+		<link rel="alternate" hreflang="en" href={new URL('/about/', Astro.site)} />
+		<link rel="alternate" hreflang="zh-CN" href={new URL('/about/zh/', Astro.site)} />
+		<link rel="alternate" hreflang="x-default" href={new URL('/about/', Astro.site)} />
+		<script is:inline src="/scripts/article-theme.js"></script>
+		<script is:inline src="/scripts/article-language.js" data-current-language={lang}
+			data-chinese-path="/about/zh/" data-english-path="/about/"></script>
+	</head>
+	<body>
+		<Header showThemeToggle blogHref={en ? '/blog/en/' : '/blog/'} languageSwitch={{
+			href: en ? '/about/zh/' : '/about/',
+			label: en ? '中文' : 'EN',
+			targetLanguage: en ? 'zh' : 'en',
+		}} />
+		<main>
+			<div class="prompt" aria-hidden="true">~/about <b>$</b> whoami</div>
+			<h1>Linxin <span>Xinyu Li</span></h1>
+			<p class="identity">{role} <a href={'mailto:' + email}>{email}</a>
+				<a href="https://orcid.org/0009-0001-3054-686X" rel="me">ORCID 0009-0001-3054-686X</a>
+			</p>
+			<section>
+				<h2>{en ? 'Research interests' : '研究方向'}</h2>
+				{en ? (
+					<p>I study continual learning and the dynamics of neural networks. When a model learns
+						something new, I want to know what it remembers and how that memory changes
+						what it can learn next.</p>
+				) : (
+					<p>我研究持续学习和神经网络的学习动力学。每当模型学会一件新事，我都想知道，它记住了什么？这些记忆又会怎样影响它下一次学习？</p>
+				)}
+			</section>
+			<section>
+				<h2>{en ? 'Current project' : '在研项目'}</h2>
+				<h3>Turn Back Time <span>TBT</span></h3>
+				{en ? (
+					<>
+						<p>What if a trained model could go back and teach an earlier version of itself?
+							I want to know whether the student can become a better teacher for the next generation.</p>
+						<p>One test focuses on how the model picks practice problems. The same teacher trains
+							two identical copies of a younger model. For one copy, it uses its original rule for
+							choosing problems. For the other, it uses the updated rule. Both get the same pool
+							of problems and the same training budget. On the same set of unseen problems, which copy gets more right?</p>
+					</>
+				) : (
+					<>
+						<p>如果让训练后的模型回去教早期的自己，会发生什么？我想知道，这个学生长大后，能不能更好地教下一代。</p>
+						<p>可以先看模型怎么选练习题。让同一个老师教两个起点完全相同的学生，给一个用原来的规则选题，给另一个用更新后的规则选题。题库和训练预算都相同。最后拿一组两个学生都没见过的题，看看谁答对得更多。</p>
+					</>
+				)}
+			</section>
+			<footer aria-hidden="true">~/about <b>$</b> ▍</footer>
+		</main>
+	</body>
+</html>
+
+<style>
+	body {
+		--ink: #e6edf3;
+		--muted: #9baab9;
+		--line: #2a343e;
+		--green: #7ee787;
+		--link: #80c5ff;
+		--mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+		background: #0d1117;
+		color: var(--ink);
+		min-height: 100vh;
+	}
+	:global(html[data-article-theme='light']) body {
+		background: #fafafa;
+		--ink: #1b232b;
+		--muted: #526270;
+		--line: #d6dde3;
+		--green: #146c39;
+		--link: #075ba5;
+	}
+	main {
+		padding: clamp(36px, 7vh, 84px) 0;
+		max-width: calc(100% - 40px);
+		font-size: 1.125rem;
+		line-height: 1.65;
+	}
+	.prompt, .identity, h1, h2, h3, footer { font-family: var(--mono); }
+	.prompt, footer, .identity { color: var(--muted); font-size: .92rem; }
+	b, h2 { color: var(--green); }
+	h1, h3 { color: inherit; letter-spacing: -.04em; }
+	h1 { margin: 16px 0 10px; font-size: clamp(2.4rem, 6vw, 3.6rem); }
+	h3 { margin: 0 0 14px; font-size: 1.5rem; }
+	h1 span, h3 span { color: var(--muted); font-size: .55em; font-weight: 400; letter-spacing: 0; }
+	h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 16px; }
+	h2::before { content: '# '; }
+	p { margin: 0; }
+	p + p { margin-top: .8em; }
+	.identity { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+	section, footer { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 28px; }
+	a { color: var(--link); text-underline-offset: .23em; }
+	a:hover { color: var(--green); }
+	@media (max-width: 400px) {
+		:global(.terminal-bar .top-nav) { gap: .65rem; }
+	}
+</style>
