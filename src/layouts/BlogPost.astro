@@ -44,7 +44,7 @@ const blogHref = currentLanguage === 'en' ? '/blog/en/' : '/blog/';
 		{chinesePath && <link rel="alternate" hreflang="zh-CN" href={new URL(chinesePath, Astro.site)} />}
 		{englishPath && <link rel="alternate" hreflang="en" href={new URL(englishPath, Astro.site)} />}
 		{englishPath && <link rel="alternate" hreflang="x-default" href={new URL(englishPath, Astro.site)} />}
-		{isFeatureArticle && <script is:inline src="/scripts/article-theme.js"></script>}
+		<script is:inline src="/scripts/article-theme.js"></script>
 		{
 			chinesePath && englishPath && (
 				<script
@@ -59,13 +59,13 @@ const blogHref = currentLanguage === 'en' ? '/blog/en/' : '/blog/';
 	</head>
 
 	<body class:list={{ 'feature-article': isFeatureArticle }}>
-		<Header showThemeToggle={isFeatureArticle} {blogHref} {languageSwitch} />
+		<Header showThemeToggle {blogHref} {languageSwitch} />
 
 		<div class="page-shell">
 			{isBlogPost && (
 				<a
 					class="back-to-blog"
-					href="/blog/"
+					href={blogHref}
 					aria-label="Back to blog"
 					aria-keyshortcuts="Escape"
 					title="Back to blog (Esc)"
@@ -115,15 +115,19 @@ const blogHref = currentLanguage === 'en' ? '/blog/en/' : '/blog/';
 </html>
 
 <style>
+	:global(html[data-article-theme='dark']) {
+		color-scheme: dark;
+	}
+
 	:global(html),
 	:global(body) {
 		margin: 0;
 		min-height: 100%;
-		background: #fafafa;
+		background: light-dark(#fafafa, #0d1117);
 	}
 
 	:global(body) {
-		color: #1b1f23;
+		color: light-dark(#1b1f23, #f0f4f8);
 	}
 
 	.page-shell {
@@ -179,7 +183,7 @@ const blogHref = currentLanguage === 'en' ? '/blog/en/' : '/blog/';
 
 	.article-path {
 		margin: 0 0 1.2rem;
-		color: #7b8490;
+		color: light-dark(#7b8490, #a2b0bf);
 		font-family:
 			"SFMono-Regular",
 			Consolas,
@@ -192,7 +196,7 @@ const blogHref = currentLanguage === 'en' ? '/blog/en/' : '/blog/';
 
 	.article-header h1 {
 		margin: 0 0 1.25rem;
-		color: #1b1f23;
+		color: light-dark(#1b1f23, #f0f4f8);
 		font-size: clamp(2.65rem, 7vw, 4.6rem);
 		letter-spacing: -0.045em;
 		line-height: 1.02;
@@ -202,7 +206,7 @@ const blogHref = currentLanguage === 'en' ? '/blog/en/' : '/blog/';
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.55rem 1.25rem;
-		color: #737d88;
+		color: light-dark(#737d88, #a2b0bf);
 		font-family:
 			"SFMono-Regular",
 			Consolas,
@@ -228,7 +232,7 @@ const blogHref = currentLanguage === 'en' ? '/blog/en/' : '/blog/';
 	}
 
 	.prose {
-		color: #262b31;
+		color: light-dark(#262b31, #dce3ea);
 		font-size: 1.12rem;
 		line-height: 1.78;
 	}
@@ -244,7 +248,7 @@ const blogHref = currentLanguage === 'en' ? '/blog/en/' : '/blog/';
 	:global(.prose h2),
 	:global(.prose h3),
 	:global(.prose h4) {
-		color: #1b1f23;
+		color: light-dark(#1b1f23, #f0f4f8);
 		letter-spacing: -0.025em;
 		line-height: 1.2;
 	}
@@ -260,21 +264,21 @@ const blogHref = currentLanguage === 'en' ? '/blog/en/' : '/blog/';
 	}
 
 	:global(.prose a) {
-		color: #2f6b95;
+		color: light-dark(#2f6b95, #80c5ff);
 		text-decoration-thickness: 0.08em;
 		text-underline-offset: 0.16em;
 	}
 
 	:global(.prose a:hover),
 	:global(.prose a:focus-visible) {
-		color: #174f78;
+		color: light-dark(#174f78, #b5dcff);
 	}
 
 	:global(.prose code) {
 		border-radius: 3px;
-		background: #e9edf0;
+		background: light-dark(#e9edf0, #232d38);
 		padding: 0.14em 0.34em;
-		color: #20252a;
+		color: light-dark(#20252a, #e2eaf2);
 		font-size: 0.9em;
 	}
 
@@ -300,7 +304,7 @@ const blogHref = currentLanguage === 'en' ? '/blog/en/' : '/blog/';
 		margin: 2rem 0;
 		border-left: 3px solid #79a9cb;
 		padding: 0.2rem 0 0.2rem 1.25rem;
-		color: #515b65;
+		color: light-dark(#515b65, #bdcad6);
 		font-size: 1.08rem;
 	}
 
@@ -323,7 +327,7 @@ const blogHref = currentLanguage === 'en' ? '/blog/en/' : '/blog/';
 	:global(.prose hr) {
 		margin: 3rem 0;
 		border: 0;
-		border-top: 1px solid #dfe2e5;
+		border-top: 1px solid light-dark(#dfe2e5, #303943);
 	}
 
 	:global(body.feature-article) {

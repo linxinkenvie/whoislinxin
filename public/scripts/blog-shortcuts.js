@@ -1,3 +1,4 @@
+const blogPath = document.querySelector('.back-to-blog')?.getAttribute('href') || '/blog/';
 let lastCopyInterruptAt = null;
 
 const isEditableTarget = (target) =>
@@ -8,7 +9,7 @@ document.addEventListener('keydown', (event) => {
 	if (event.defaultPrevented || event.repeat || isEditableTarget(event.target)) return;
 
 	if (event.key === 'Escape') {
-		window.location.assign('/blog/');
+		window.location.assign(blogPath);
 		return;
 	}
 
@@ -32,7 +33,7 @@ document.addEventListener('copy', (event) => {
 
 	const now = performance.now();
 	if (lastCopyInterruptAt !== null && now - lastCopyInterruptAt <= 900) {
-		window.location.assign('/blog/');
+		window.location.assign(blogPath);
 		return;
 	}
 

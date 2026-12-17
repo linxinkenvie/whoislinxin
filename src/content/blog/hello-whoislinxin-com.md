@@ -1,6 +1,8 @@
 ---
 title: 'Hello, whoislinxin.com'
 description: '关于这个网站为什么存在，以及为什么它叫 whoislinxin.com。'
+lang: 'zh-CN'
+translationKey: 'hello-whoislinxin-com'
 pubDate: '2026-09-01'
 ---
 

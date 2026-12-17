@@ -33,6 +33,7 @@ const languageSwitch = {
 		<link rel="alternate" hreflang="zh-CN" href={new URL('/blog/', Astro.site)} />
 		<link rel="alternate" hreflang="en" href={new URL('/blog/en/', Astro.site)} />
 		<link rel="alternate" hreflang="x-default" href={new URL('/blog/en/', Astro.site)} />
+		<script is:inline src="/scripts/article-theme.js"></script>
 		<script
 			is:inline
 			src="/scripts/article-language.js"
@@ -43,7 +44,7 @@ const languageSwitch = {
 	</head>
 
 	<body>
-		<Header blogHref={currentPath} {languageSwitch} />
+		<Header showThemeToggle blogHref={currentPath} {languageSwitch} />
 
 		<main class="blog-shell">
 			<header class="blog-intro">
@@ -93,18 +94,22 @@ const languageSwitch = {
 </html>
 
 <style>
+	:global(html[data-article-theme='dark']) {
+		color-scheme: dark;
+	}
+
 	:global(html),
 	:global(body) {
 		margin: 0;
 		min-height: 100%;
-		background: #fafafa;
+		background: light-dark(#fafafa, #0d1117);
 	}
 
 	:global(body) {
 		display: flex;
 		min-height: 100vh;
 		flex-direction: column;
-		color: #1b1f23;
+		color: light-dark(#1b1f23, #f0f4f8);
 	}
 
 	.blog-shell {
@@ -118,7 +123,7 @@ const languageSwitch = {
 
 	.location {
 		margin: 0 0 1rem;
-		color: #7b8490;
+		color: light-dark(#7b8490, #a2b0bf);
 		font-family:
 			"SFMono-Regular",
 			Consolas,
@@ -134,7 +139,7 @@ const languageSwitch = {
 
 	.blog-intro h1 {
 		margin: 0 0 1rem;
-		color: #1b1f23;
+		color: light-dark(#1b1f23, #f0f4f8);
 		font-size: clamp(3rem, 8vw, 4.75rem);
 		letter-spacing: -0.045em;
 		line-height: 0.98;
@@ -143,7 +148,7 @@ const languageSwitch = {
 	.blog-intro > p:last-child {
 		max-width: 620px;
 		margin: 0;
-		color: #5f6873;
+		color: light-dark(#5f6873, #bec8d2);
 		font-size: 1.12rem;
 		line-height: 1.65;
 	}
@@ -151,18 +156,18 @@ const languageSwitch = {
 	.post-list {
 		margin: 0;
 		padding: 0;
-		border-top: 1px solid #dfe2e5;
+		border-top: 1px solid light-dark(#dfe2e5, #303943);
 		list-style: none;
 	}
 
 	.post-entry {
 		padding: 2.1rem 0 2.25rem;
-		border-bottom: 1px solid #dfe2e5;
+		border-bottom: 1px solid light-dark(#dfe2e5, #303943);
 	}
 
 	.post-date {
 		margin: 0 0 0.6rem;
-		color: #737d88;
+		color: light-dark(#737d88, #a2b0bf);
 		font-family:
 			"SFMono-Regular",
 			Consolas,
@@ -181,7 +186,7 @@ const languageSwitch = {
 	}
 
 	.post-entry h2 a {
-		color: #2f6b95;
+		color: light-dark(#2f6b95, #80c5ff);
 		text-decoration: none;
 		text-decoration-thickness: 0.08em;
 		text-underline-offset: 0.16em;
@@ -189,22 +194,22 @@ const languageSwitch = {
 
 	.post-entry h2 a:hover,
 	.post-entry h2 a:focus-visible {
-		color: #174f78;
+		color: light-dark(#174f78, #b5dcff);
 		text-decoration: underline;
 	}
 
 	.post-summary {
 		max-width: 680px;
 		margin: 0;
-		color: #5f6873;
+		color: light-dark(#5f6873, #bec8d2);
 		font-size: 1.04rem;
 		line-height: 1.65;
 	}
 
 	.empty-state {
 		padding: 2.25rem 0;
-		border-top: 1px solid #dfe2e5;
-		border-bottom: 1px solid #dfe2e5;
+		border-top: 1px solid light-dark(#dfe2e5, #303943);
+		border-bottom: 1px solid light-dark(#dfe2e5, #303943);
 	}
 
 	.empty-state p {
@@ -212,13 +217,13 @@ const languageSwitch = {
 	}
 
 	.empty-state p:first-child {
-		color: #1b1f23;
+		color: light-dark(#1b1f23, #f0f4f8);
 		font-size: 1.2rem;
 		font-weight: 700;
 	}
 
 	.empty-state p:last-child {
-		color: #737d88;
+		color: light-dark(#737d88, #a2b0bf);
 		font-family:
 			"SFMono-Regular",
 			Consolas,
