@@ -1,4 +1,5 @@
 ---
+import { ACADEMIC_HOME } from '../consts';
 import Terminal from '../components/Terminal.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
@@ -48,6 +49,7 @@ const description = en
 				) : (
 					<p>我研究持续学习和神经网络的学习动力学。每当模型学会一件新事，我都想知道，它记住了什么？这些记忆又会怎样影响它下一次学习？</p>
 				)}
+				<p><a href={ACADEMIC_HOME} target="_blank" rel="me noreferrer">{en ? 'Academic homepage' : '学术主页'} ↗</a></p>
 			</section>
 			<section>
 				<h2>{en ? 'Current project' : '在研项目'}</h2>

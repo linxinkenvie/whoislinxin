@@ -3,7 +3,7 @@ import ProcessTable from '../components/ProcessTable.astro';
 import Terminal from '../components/Terminal.astro';
 import BaseHead from '../components/BaseHead.astro';
 import TerminalHeader from '../components/TerminalHeader.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { ACADEMIC_HOME, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 ---
 
 <!doctype html>
@@ -73,6 +73,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 					<nav class="output directory-list" aria-label="Site navigation">
 						<a href="/blog/">blog/</a>
 						<a href="/about/">about/</a>
+						<a href={ACADEMIC_HOME} target="_blank" rel="me noreferrer">research/</a>
 						<a href="https://github.com/linxinkenvie" target="_blank" rel="noreferrer">github/</a>
 					</nav>
 				</div>

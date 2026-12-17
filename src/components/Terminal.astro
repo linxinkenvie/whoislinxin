@@ -32,6 +32,8 @@ const path = about ? '~/about' : '~';
 	</label>
 </form>
 <script>
+	import { ACADEMIC_HOME } from '../consts';
+
 	const initializeTerminal = () => {
 		const terminal = document.querySelector<HTMLElement>('.terminal');
 		const form = document.querySelector<HTMLFormElement>('#terminal-form');
@@ -56,11 +58,14 @@ const path = about ? '~/about' : '~';
 			'cd ..',
 			'cd blog',
 			'cd about',
+			'cd research',
 			'cd github',
 			'blog',
 			'about',
+			'research',
 			'github',
 			'cat about',
+			'open research',
 			'open github',
 			'clear',
 			'sudo',
@@ -109,6 +114,7 @@ const path = about ? '~/about' : '~';
 			for (const destination of [
 				{ label: 'blog/', href: '/blog/' },
 				{ label: 'about/', href: '/about/' },
+				{ label: 'research/', href: ACADEMIC_HOME, external: true },
 				{ label: 'github/', href: 'https://github.com/linxinkenvie', external: true },
 			]) {
 				const link = document.createElement('a');
@@ -131,11 +137,10 @@ const path = about ? '~/about' : '~';
 			window.setTimeout(() => window.location.assign(path), 180);
 		};
 
-		const openGitHub = () => {
-			const url = 'https://github.com/linxinkenvie';
+		const openExternal = (url: string) => {
 			const newWindow = window.open(url, '_blank', 'noopener,noreferrer');
 			if (newWindow) newWindow.opener = null;
-			appendLines(['Opening github.com/linxinkenvie ...'], 'success');
+			appendLines([`Opening ${url} ...`], 'success');
 		};
 
 		const clearTerminal = () => {
@@ -182,6 +187,7 @@ const path = about ? '~/about' : '~';
 						'  cd ..           return home',
 						'  cd blog         open the blog',
 						'  cd about        open the about page',
+						'  cd research     open academic homepage',
 						'  cd github       open GitHub',
 						'',
 						'  clear           clear terminal',
@@ -249,11 +255,18 @@ const path = about ? '~/about' : '~';
 					navigateTo('/about/');
 					break;
 
+				case 'research':
+				case 'cd research':
+				case 'cd research/':
+				case 'open research':
+					openExternal(ACADEMIC_HOME);
+					break;
+
 				case 'github':
 				case 'cd github':
 				case 'cd github/':
 				case 'open github':
-					openGitHub();
+					openExternal('https://github.com/linxinkenvie');
 					break;
 
 				case 'who the fuck is linxin':
